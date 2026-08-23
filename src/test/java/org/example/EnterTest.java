@@ -1,6 +1,6 @@
 package org.example;
 
-import io.qameta.allure.Step;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,14 +13,13 @@ public class EnterTest extends BaseTest {
 
 
     @BeforeEach
-    @Step("Инициализация Page-объектов")
     void initPage() {
         enterPage = new EnterPage(driver, wait);
         commonLocatorsPage = new CommonLocatorsPage(driver, wait);
     }
 
     @Test
-    @Step("Вход через кнопку «Войти в аккаунт» на главной странице")
+    @DisplayName("Вход через кнопку «Войти в аккаунт» на главной странице")
     public void checkEnterUsedEnterAccountButton() {
         commonLocatorsPage.clickEnterAccount();
         enterPage.fillLoginFields();
@@ -30,7 +29,7 @@ public class EnterTest extends BaseTest {
     }
 
     @Test
-    @Step("Вход через кнопку «Личный кабинет»")
+    @DisplayName("Вход через кнопку «Личный кабинет»")
     public void checkEnterUsedPersonalAccountButton() {
         enterPage.clickOnPersonalAccountButton();
         enterPage.fillLoginFields();
@@ -40,7 +39,7 @@ public class EnterTest extends BaseTest {
     }
 
     @Test
-    @Step("Вход через кнопку «Регистрация» на главной странице")
+    @DisplayName("Вход через кнопку «Регистрация» на главной странице")
     public void checkEnterUsedRegisterButton() {
         commonLocatorsPage.clickEnterAccount();
         commonLocatorsPage.clickRegistrationButtonOnMainPage();
@@ -52,7 +51,7 @@ public class EnterTest extends BaseTest {
     }
 
     @Test
-    @Step("Вход через кнопку «Восстановить пароль»")
+    @DisplayName("Вход через кнопку «Восстановить пароль»")
     public void checkEnterUsedRecoverThePasswordButton() {
         commonLocatorsPage.clickEnterAccount();
         enterPage.clickOnRecoverThePasswordButton();

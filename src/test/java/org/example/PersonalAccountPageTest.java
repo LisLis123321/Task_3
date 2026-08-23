@@ -1,12 +1,13 @@
 package org.example;
 
-import io.qameta.allure.Step;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.junit.jupiter.api.DisplayName;
+
 
 class PersonalAccountPageTest extends BaseTest {
 
@@ -16,7 +17,7 @@ class PersonalAccountPageTest extends BaseTest {
 
 
     @BeforeEach
-    @Step("Инициализация Page-объектов")
+    @DisplayName("Инициализация Page-объектов")
     void initPage() {
         enterPage = new EnterPage(driver, wait);
         commonLocatorsPage = new CommonLocatorsPage(driver, wait);
@@ -24,7 +25,7 @@ class PersonalAccountPageTest extends BaseTest {
     }
 
     @Test
-    @Step("Проверка открытия личного кабинета")
+    @DisplayName("Проверка открытия личного кабинета")
     public void checkClickingOnPersonalAccount() throws InterruptedException {
         login();
         personalAccountPage.clickOnPersonalAccountButton();
@@ -33,7 +34,7 @@ class PersonalAccountPageTest extends BaseTest {
     }
 
     @Test
-    @Step("Переход из личного кабинета в конструктор")
+    @DisplayName("Переход из личного кабинета в конструктор")
     public void checkSwitchingFromYourPersonalAccountToTheConstructor() {
         login();
         personalAccountPage.clickOnCostractorButton();
@@ -42,7 +43,7 @@ class PersonalAccountPageTest extends BaseTest {
     }
 
     @Test
-    @Step("Выход из аккаунта через личный кабинет")
+    @DisplayName("Выход из аккаунта через личный кабинет")
     public void checkLogOutAccount()   {
         login();
         personalAccountPage.clickOnPersonalAccountButton();
@@ -55,7 +56,7 @@ class PersonalAccountPageTest extends BaseTest {
 
     @ParameterizedTest
     @CsvSource({"Булки", "Соусы", "Начинки"})
-    @Step("Переключение на вкладки")
+    @DisplayName("Переключение на вкладки")
     void checkTabSwitching(String tabName) {
         personalAccountPage.clickTab(tabName);
         personalAccountPage.waitTabActive(tabName);

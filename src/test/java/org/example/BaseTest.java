@@ -19,7 +19,7 @@ public class BaseTest {
     protected Actions actions;
     protected WebDriverWait wait;
 
-    private String BASE_URL = "https://qa-stellarburgers.education-services.ru";
+    private static final String BASE_URL = "https://qa-stellarburgers.education-services.ru";
 
     @BeforeEach
     void setup() {

@@ -6,6 +6,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
+import org.junit.jupiter.api.DisplayName;
+
 
 import java.util.UUID;
 
@@ -17,14 +19,13 @@ public class RegistrationTest extends BaseTest {
 
 
     @BeforeEach
-    @Step("Инициализация Page-объектов")
     void initPage() {
         registration = new RegistrationPage(driver, wait);
         commonLocatorsPage = new CommonLocatorsPage(driver, wait);
     }
 
     @Test
-    @Step("Успешная регистрация нового пользователя")
+    @DisplayName("Успешная регистрация нового пользователя")
     public void checkRegistration() {
         String uniqueId = UUID.randomUUID().toString().substring(0, 8);
         String name = "User" + uniqueId;
@@ -46,7 +47,7 @@ public class RegistrationTest extends BaseTest {
             numLinesToSkip = 1,
             delimiter = ','
     )
-    @Step("Регистрация с паролем")
+    @DisplayName("Регистрация с паролем")
     void fillFieldsOfOrderForm(String password, String expectedResult) {
 
         String uniqueId = UUID.randomUUID().toString().substring(0, 8);
